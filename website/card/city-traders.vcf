@@ -4,7 +4,7 @@ N:$name;;;;
 FN:$name
 ORG:$name
 $phone_rows
-ADR;TYPE=WORK:;;Sher-e-Bangla Rd (Cinema Rd);Saidpur;Nilphamari;;Bangladesh
-GEO:25.7796172;88.8972473
+ADR;TYPE=WORK:;;$address
+GEO:$geo
 URL:$maps
 END:VCARD

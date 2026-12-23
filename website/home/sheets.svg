@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 350">
+  <defs>
+    <linearGradient id="steel" gradientUnits="userSpaceOnUse" x2="35" spreadMethod="repeat">
+      <stop stop-color="#a5bcc9"/>
+      <stop offset=".13" stop-color="#f8ffff"/>
+      <stop offset=".23" stop-color="#d2e4ed"/>
+      <stop offset=".48" stop-color="#647f92"/>
+      <stop offset=".64" stop-color="#375366"/>
+      <stop offset=".81" stop-color="#7794a6"/>
+      <stop offset="1" stop-color="#a5bcc9"/>
+    </linearGradient>
+    <linearGradient id="glint" x2=".94" y2=".38">
+      <stop stop-color="#09273c" stop-opacity=".4"/>
+      <stop offset=".44" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset=".62" stop-color="#fff" stop-opacity=".37"/>
+      <stop offset=".85" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b2635" stop-opacity=".5"/>
+    </linearGradient>
+    <path id="edge" d="M0 0q8.75-7 17.5 0t17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0"/>
+    <g id="sheet" transform="matrix(1 .32 -1.5 1 30 158)">
+      <defs><path id="face" d="M0 0V-130q8.75-7 17.5 0t17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0V0q-8.75 7-17.5 0t-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0Z"/></defs>
+      <use href="#face" fill="url(#steel)"/>
+      <use href="#face" fill="url(#glint)" stroke="#cee1e9" stroke-width=".6"/>
+      <use href="#edge" stroke="#132b3a" stroke-width="3" fill="none"/>
+      <use href="#edge" stroke="white" stroke-width=".9" fill="none"/>
+    </g>
+    <g id="stack">
+      <use href="#sheet" y="21"/>
+      <use href="#sheet" y="14"/>
+      <use href="#sheet" y="7"/>
+      <use href="#sheet"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#e7c280" stroke-width="1.2">
+    <path d="m20 232 280 89m24-6 195-130M20 224v16m280 73v16m20-21 8 14m191-145v16"/>
+  </g>
+  <use href="#stack" y="37"/>
+  <use href="#stack"/>
+</svg>

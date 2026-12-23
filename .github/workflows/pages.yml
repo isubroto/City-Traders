@@ -1,13 +1,8 @@
-name: Publish business card
+name: Publish shop website
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'website/**'
-      - 'tools/website/**'
-      - 'CNAME'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -41,6 +36,6 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: https://ct.isubroto.com.bd/card/
+      url: https://ct.isubroto.com.bd/
     steps:
       - uses: actions/deploy-pages@v5

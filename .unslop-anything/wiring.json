@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "targets": [
+    "website/home"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "website/home/index.html",
+      "file": "website/home/index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "$canonical",
+      "line": 9,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "styles.css",
+      "line": 15,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#products",
+      "line": 26,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#shop",
+      "line": 27,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "card/",
+      "line": 29,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "tel:$primary",
+      "line": 44,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "$maps",
+      "line": 45,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "$maps",
+      "line": 70,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "card/city-traders.vcf",
+      "line": 76,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "card/",
+      "line": 80,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "products",
+      "line": 51,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "products-title",
+      "line": 54,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "shop",
+      "line": 65,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "file",
+      "value": "website/home/styles.css",
+      "file": "website/home/styles.css",
+      "line": 1
+    }
+  ]
+}
