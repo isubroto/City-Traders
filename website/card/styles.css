@@ -31,7 +31,7 @@ header::before {
   inset:0;
   background:url(../roof.svg) right bottom / auto 100% no-repeat;
   mask-image:linear-gradient(to right,transparent 41%,black 84%);
-  opacity:.56;
+  opacity:.95;
 }
 header img { display:block; width:5.625rem; height:auto; margin-bottom:.5rem }
 h1,h2 { font:400 1.55rem/1.4 Tiro,Hind,serif; text-wrap:balance }
@@ -83,7 +83,7 @@ footer a:hover { color:var(--bronze) }
   main { border-radius:0 }
   header { padding-block:16px }
   header img { width:74px; height:auto }
-  header::before { opacity:.32; mask-image:linear-gradient(to right,transparent 28%,black) }
+  header::before { opacity:.8; mask-image:linear-gradient(145deg,transparent 32%,#0003 60%,black 88%) }
   .actions { margin-block:14px; gap:10px; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) }
   .action { font-size:1rem; gap:5px; flex-wrap:wrap; overflow-wrap:anywhere }
   .details { grid-template-columns:minmax(0,1fr); gap:16px; margin-block:16px }

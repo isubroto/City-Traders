@@ -1,5 +1,6 @@
 """Generate the static City Traders website without network access."""
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -58,6 +59,7 @@ def build(output=OUT):
     )
     marks = template("brands.html")
     page = template("index.html").substitute(
+        card_css_version=hashlib.sha256((CARD / "styles.css").read_bytes()).hexdigest()[:12],
         canonical=base + "card/", brand_marks=marks.substitute(prefix="").rstrip(), **shared,
     )
     business = {

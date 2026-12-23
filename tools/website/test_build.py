@@ -140,6 +140,9 @@ class WebsiteTests(unittest.TestCase):
             css = (root / "styles.css").read_text(encoding="utf-8")
             paths = re.findall(r'(?:src|href)="([^":]+)"', page)
             paths.extend(re.findall(r'url\(([^)]+)\)', css))
+            if root == self.card:
+                self.assertRegex(page, r'href="styles\.css\?v=[0-9a-f]{12}"')
+            paths = [path.partition("?")[0] for path in paths]
             self.assertIn("styles.css", paths)
             self.assertIn(("card/" if root == self.site else "") + "city-traders.vcf", paths)
             for path in paths:
