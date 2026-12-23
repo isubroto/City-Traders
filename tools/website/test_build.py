@@ -101,7 +101,9 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(len(cards), 3)
         self.assertEqual(self.home.count('class="ky-composition"'), 3)
         for card in cards:
-            text = re.search(r'<p>.*?<span class="ky-composition">(.*?)</span></p>', card, re.S)[1]
+            match = re.search(r'<p>.*?<span\s+class="ky-composition">(.*?)</span></p>', card, re.S)
+            self.assertIsNotNone(match, f"Missing KY composition in card: {card}")
+            text = match.group(1)
             self.assertIn("সর্বোচ্চ", text)
             for limit in ("কার্বন ০.০৬০%", "সিলিকন ০.০৪০%", "ম্যাঙ্গানিজ ০.৪০০%",
                           "ফসফরাস ০.০৩০%", "সালফার ০.০৩০%"):
