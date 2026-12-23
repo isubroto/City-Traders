@@ -14,7 +14,7 @@ CARD = WEB / "card"
 HOME = WEB / "home"
 OUT = ROOT / "target/site"
 ASSETS = (
-    "anwar.png", "ky.png", "logo.png",
+    "anwar.png", "ky.png", "logo.png", "eagle.png", "theme.css",
     "hind-siliguri-bold.ttf", "hind-siliguri-regular.ttf", "tiro-bangla.ttf",
     "licenses/Hind-Siliguri-OFL.txt", "licenses/Tiro-Bangla-OFL.txt",
 )
@@ -56,7 +56,10 @@ def build(output=OUT):
         address=html.escape(street) + ",<br>" + html.escape(", ".join([city, region, country])),
         phone_rows="".join(rows).rstrip(),
     )
-    page = template("index.html").substitute(canonical=base + "card/", **shared)
+    marks = template("brands.html")
+    page = template("index.html").substitute(
+        canonical=base + "card/", brand_marks=marks.substitute(prefix="").rstrip(), **shared,
+    )
     business = {
         "@context": "https://schema.org", "@type": "LocalBusiness",
         "name": data["name_bn"], "alternateName": data["name"],
@@ -67,7 +70,8 @@ def build(output=OUT):
         "geo": {"@type": "GeoCoordinates", "latitude": data["geo"][0], "longitude": data["geo"][1]},
     }
     home = template("index.html", HOME).substitute(
-        canonical=base, primary=phones[0], **shared,
+        ky_composition=html.escape(data["ky_composition_bn"]),
+        canonical=base, primary=phones[0], brand_marks=marks.substitute(prefix="card/").rstrip(), **shared,
         business=json.dumps(business, ensure_ascii=False).replace("<", r"\u003c"),
     )
     contact = template("city-traders.vcf").substitute(
@@ -85,7 +89,11 @@ def build(output=OUT):
     dest = output / "card"
     dest.mkdir(parents=True)
     (output / "index.html").write_text(home, encoding="utf-8", newline="\n")
-    for filename in ("styles.css", "sheets.svg", "roof.svg", "share.jpg"):
+    for filename in (
+        "styles.css", "roof.svg", "cement.webp", "ridge.webp", "share.jpg",
+        "ky-supreme.jpg", "ky-color.png", "ky-lume.png",
+        "eagle-nof.jpg", "eagle-galvalume.jpg", "eagle-ridging.jpg",
+    ):
         shutil.copyfile(HOME / filename, output / filename)
     (dest / "index.html").write_text(page, encoding="utf-8", newline="\n")
     folded = "\n".join(map(fold_vcard_line, contact.splitlines())) + "\n"

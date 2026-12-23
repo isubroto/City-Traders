@@ -8,6 +8,11 @@ from build import WEB, build
 
 
 class WebsiteTests(unittest.TestCase):
+    brand_labels = (
+        '<span lang="en">KYCR Coil<br>Industries Limited</span>',
+        '<span lang="en"><strong>Anwar Cement</strong><br>Sheet Limited</span>',
+    )
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -21,8 +26,11 @@ class WebsiteTests(unittest.TestCase):
 
     def test_publish_allowlist(self):
         expected = {
-            "index.html", "styles.css", "sheets.svg", "roof.svg", "share.jpg",
+            "index.html", "styles.css", "roof.svg", "cement.webp", "ridge.webp", "share.jpg",
+            "ky-supreme.jpg", "ky-color.png", "ky-lume.png",
+            "eagle-nof.jpg", "eagle-galvalume.jpg", "eagle-ridging.jpg",
             "card/index.html", "card/styles.css", "card/city-traders.vcf",
+            "card/assets/eagle.png", "card/assets/theme.css",
             "card/assets/logo.png", "card/assets/anwar.png", "card/assets/ky.png",
             "card/assets/hind-siliguri-bold.ttf", "card/assets/hind-siliguri-regular.ttf",
             "card/assets/tiro-bangla.ttf", "card/assets/licenses/Hind-Siliguri-OFL.txt",
@@ -48,12 +56,66 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(business["hasMap"], self.config["maps"])
         self.assertIn('href="card/"', self.home)
 
-    def test_brand_mentions(self):
-        brands = self.home.split('id="products"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(re.findall(r"<li>(.*?)</li>", brands), [
-            "কেওয়াই স্টিল", "কেওয়াই লুম", "ঈগল ব্র্যান্ড",
-            "আনোয়ার সিমেন্ট শিট", "কেওয়াই কালার শিট",
+    def test_shop_people(self):
+        self.assertEqual(re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", self.home.split('id="shop"')[1]), [
+            ("প্রতিষ্ঠাতা", self.config["founder"]),
+            ("স্বত্বাধিকারী", self.config["owner"]),
         ])
+
+    def test_eagle_and_shared_branding(self):
+        eagle = self.home.split('id="eagle-title"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(re.findall(r"<h3>(.*?)</h3>", eagle), [
+            "এনওএফ সিআই শিট", "গ্যালভালুম সিআই শিট", "গ্যালভালুম রিজিং",
+        ])
+        for page in (self.page, self.home):
+            self.assertIn("assets/theme.css", page)
+            footer = page.split("<footer>", 1)[1]
+            for logo in ("ky", "anwar"):
+                self.assertIn(f"assets/{logo}.png", footer)
+            self.assertNotIn("assets/eagle.png", footer)
+            for label in self.brand_labels:
+                self.assertIn(label, footer)
+        self.assertIn("assets/eagle.png", self.home)
+        self.assertEqual(eagle.count('class="eagle-photo"'), 3)
+        self.assertNotIn("assets/eagle.png", self.page)
+        theme = (self.card / "assets/theme.css").read_text(encoding="utf-8")
+        self.assertNotRegex(theme, r"@import|https?:|//")
+        for path in re.findall(r"url\(([^)]+)\)", theme):
+            self.assertTrue((self.card / "assets" / path).read_bytes())
+
+    def test_product_priority(self):
+        ky, rest = self.home.split('id="anwar-title"', 1)
+        self.assertEqual(re.findall(r"<h3>(.*?)</h3>", ky), [
+            "কেওয়াই লুম", "এনওএফ সুপ্রিম", "কেওয়াইসিআর কালার শিল্ড",
+        ])
+        self.assertEqual(re.findall(r'src="(ky-[^"]+)"', ky),
+                         ["ky-lume.png", "ky-supreme.jpg", "ky-color.png"])
+        self.assertIn('id="eagle-title"', rest)
+        self.assertNotIn("<details", self.home)
+        self.assertIn('src="card/assets/anwar.png"', ky.split('class="anwar-heading"')[1])
+        self.assertNotIn("ঈগল", ky)
+
+    def test_ky_composition(self):
+        ky = self.home.split('class="ky-range"', 1)[1].split("</section>", 1)[0]
+        cards = re.findall(r"<article[^>]*>(.*?)</article>", ky, re.S)
+        self.assertEqual(len(cards), 3)
+        self.assertEqual(self.home.count('class="ky-composition"'), 3)
+        for card in cards:
+            text = re.search(r'<p>.*?<span class="ky-composition">(.*?)</span></p>', card, re.S)[1]
+            self.assertIn("সর্বোচ্চ", text)
+            for limit in ("কার্বন ০.০৬০%", "সিলিকন ০.০৪০%", "ম্যাঙ্গানিজ ০.৪০০%",
+                          "ফসফরাস ০.০৩০%", "সালফার ০.০৩০%"):
+                self.assertIn(limit, text)
+
+    def test_brand_mentions(self):
+        for name in ("কেওয়াই স্টিল", "ঈগল ব্র্যান্ড", "কেওয়াই লুম", "এনওএফ সুপ্রিম",
+                     "কেওয়াইসিআর কালার শিল্ড", "আনোয়ার সিমেন্ট শিট"):
+            self.assertIn(name, self.home)
+        anwar = self.home.split('id="anwar-title"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(re.findall(r"<h3>(.*?)</h3>", anwar), [
+            "৪ মিমি সিমেন্ট শিট", "৫ মিমি আনোয়ার রিজ প্যানেল (টুয়া )",
+        ])
+        self.assertNotRegex(self.home, r"<video|<iframe|৬ মিমি")
         self.assertNotRegex(self.home, r"(?i)\b(?:cow|chamon)\b|কাউ ব্র্যান্ড|চ্যামন|চামন")
 
     def test_promotional_homepage(self):
@@ -65,6 +127,8 @@ class WebsiteTests(unittest.TestCase):
         for page in (self.home, self.page):
             self.assertIn('<html lang="bn">', page)
             markup = re.sub(r"<script .*?</script>", "", page, flags=re.S)
+            for label in self.brand_labels:
+                markup = markup.replace(label, "", 1)
             self.assertNotRegex(re.sub(r"<[^>]+>", "", markup), r"[A-Za-z0-9]")
             for label in re.findall(r'(?:alt|aria-label)="([^"]+)"', markup):
                 self.assertNotRegex(label, r"[A-Za-z0-9]")

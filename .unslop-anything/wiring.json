@@ -1,7 +1,8 @@
 {
   "version": 1,
   "targets": [
-    "website/home"
+    "website/home",
+    "website/card"
   ],
   "items": [
     {
@@ -18,56 +19,62 @@
     },
     {
       "kind": "link",
-      "value": "styles.css",
+      "value": "card/assets/theme.css",
       "line": 15,
       "file": "website/home/index.html"
     },
     {
       "kind": "link",
-      "value": "#products",
-      "line": 26,
+      "value": "styles.css",
+      "line": 16,
       "file": "website/home/index.html"
     },
     {
       "kind": "link",
-      "value": "#shop",
+      "value": "#products",
       "line": 27,
       "file": "website/home/index.html"
     },
     {
       "kind": "link",
+      "value": "#shop",
+      "line": 28,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
       "value": "card/",
-      "line": 29,
+      "line": 30,
       "file": "website/home/index.html"
     },
     {
       "kind": "link",
       "value": "tel:$primary",
-      "line": 44,
-      "file": "website/home/index.html"
-    },
-    {
-      "kind": "link",
-      "value": "$maps",
       "line": 45,
       "file": "website/home/index.html"
     },
     {
       "kind": "link",
       "value": "$maps",
-      "line": 70,
+      "line": 46,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "$maps",
+      "line": 158,
       "file": "website/home/index.html"
     },
     {
       "kind": "link",
       "value": "card/city-traders.vcf",
-      "line": 76,
+      "line": 163,
       "file": "website/home/index.html"
     },
     {
       "kind": "link",
       "value": "card/",
-      "line": 80,
+      "line": 170,
       "file": "website/home/index.html"
     },
     {
@@ -84,14 +91,116 @@
     },
     {
       "kind": "id",
+      "value": "ky-backdrop",
+      "line": 59,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "anwar-title",
+      "line": 94,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "eagle",
+      "line": 110,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "eagle-title",
+      "line": 114,
+      "file": "website/home/index.html"
+    },
+    {
+      "kind": "id",
       "value": "shop",
-      "line": 65,
+      "line": 147,
       "file": "website/home/index.html"
     },
     {
       "kind": "file",
       "value": "website/home/styles.css",
       "file": "website/home/styles.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "website/card/assets/theme.css",
+      "file": "website/card/assets/theme.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "website/card/brands.html",
+      "file": "website/card/brands.html",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "website/card/index.html",
+      "file": "website/card/index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "$canonical",
+      "line": 10,
+      "file": "website/card/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "assets/theme.css",
+      "line": 11,
+      "file": "website/card/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "styles.css",
+      "line": 12,
+      "file": "website/card/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "city-traders.vcf",
+      "line": 22,
+      "file": "website/card/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "$maps",
+      "line": 23,
+      "file": "website/card/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "$maps",
+      "line": 33,
+      "file": "website/card/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "../",
+      "line": 44,
+      "file": "website/card/index.html"
+    },
+    {
+      "kind": "file",
+      "value": "website/card/phone.html",
+      "file": "website/card/phone.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "tel:$phone",
+      "line": 1,
+      "file": "website/card/phone.html"
+    },
+    {
+      "kind": "file",
+      "value": "website/card/styles.css",
+      "file": "website/card/styles.css",
       "line": 1
     }
   ]

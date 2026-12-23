@@ -1,39 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 350">
   <defs>
-    <linearGradient id="steel" gradientUnits="userSpaceOnUse" x2="35" spreadMethod="repeat">
-      <stop stop-color="#a5bcc9"/>
-      <stop offset=".13" stop-color="#f8ffff"/>
-      <stop offset=".23" stop-color="#d2e4ed"/>
-      <stop offset=".48" stop-color="#647f92"/>
-      <stop offset=".64" stop-color="#375366"/>
-      <stop offset=".81" stop-color="#7794a6"/>
-      <stop offset="1" stop-color="#a5bcc9"/>
+    <linearGradient id="metal" gradientUnits="userSpaceOnUse" x2="17" spreadMethod="repeat">
+      <stop stop-color="#526676"/>
+      <stop offset=".22" stop-color="#b5c4cb"/>
+      <stop offset=".4" stop-color="#fff"/>
+      <stop offset=".6" stop-color="#c6d4dc"/>
+      <stop offset=".85" stop-color="#758794"/>
+      <stop offset="1" stop-color="#526676"/>
     </linearGradient>
-    <linearGradient id="glint" x2=".94" y2=".38">
-      <stop stop-color="#09273c" stop-opacity=".4"/>
-      <stop offset=".44" stop-color="#fff" stop-opacity=".03"/>
-      <stop offset=".62" stop-color="#fff" stop-opacity=".37"/>
-      <stop offset=".85" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0b2635" stop-opacity=".5"/>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x2="17" spreadMethod="repeat">
+      <stop stop-color="#0c334c"/>
+      <stop offset=".38" stop-color="#76a2bb"/>
+      <stop offset=".56" stop-color="#4980a2"/>
+      <stop offset="1" stop-color="#0c334c"/>
     </linearGradient>
-    <path id="edge" d="M0 0q8.75-7 17.5 0t17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0"/>
-    <g id="sheet" transform="matrix(1 .32 -1.5 1 30 158)">
-      <defs><path id="face" d="M0 0V-130q8.75-7 17.5 0t17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0 17.5 0V0q-8.75 7-17.5 0t-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0-17.5 0Z"/></defs>
-      <use href="#face" fill="url(#steel)"/>
-      <use href="#face" fill="url(#glint)" stroke="#cee1e9" stroke-width=".6"/>
-      <use href="#edge" stroke="#132b3a" stroke-width="3" fill="none"/>
-      <use href="#edge" stroke="white" stroke-width=".9" fill="none"/>
-    </g>
-    <g id="stack">
-      <use href="#sheet" y="21"/>
-      <use href="#sheet" y="14"/>
-      <use href="#sheet" y="7"/>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x2="17" spreadMethod="repeat">
+      <stop stop-color="#70251f"/>
+      <stop offset=".36" stop-color="#e27a63"/>
+      <stop offset=".54" stop-color="#c74734"/>
+      <stop offset="1" stop-color="#70251f"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="white" stop-opacity=".34"/>
+      <stop offset=".3" stop-color="white" stop-opacity="0"/>
+      <stop offset=".56" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".7" stop-color="#183248" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#102735" stop-opacity=".34"/>
+    </linearGradient>
+    <path id="sheet" d="M0 0q4.25-4 8.5 0t8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0 8.5 0v268q-4.25 4-8.5 0t-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0-8.5 0Z"/>
+    <g id="panel">
+      <use href="#sheet" fill="#112a35" opacity=".16" x="-4" y="5"/>
       <use href="#sheet"/>
+      <use href="#sheet" fill="url(#light)"/>
     </g>
   </defs>
-  <g fill="none" stroke="#e7c280" stroke-width="1.2">
-    <path d="m20 232 280 89m24-6 195-130M20 224v16m280 73v16m20-21 8 14m191-145v16"/>
-  </g>
-  <use href="#stack" y="37"/>
-  <use href="#stack"/>
+  <use href="#panel" transform="translate(19 93) rotate(-16)" fill="url(#blue)"/>
+  <use href="#panel" transform="translate(143 31) rotate(-3)" fill="url(#metal)"/>
+  <use href="#panel" transform="translate(267 18) rotate(12)" fill="url(#red)"/>
+  <use href="#panel" transform="translate(399 37) rotate(28)" fill="url(#metal)"/>
 </svg>
